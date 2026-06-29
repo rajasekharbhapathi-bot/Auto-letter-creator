@@ -1,0 +1,43 @@
+write a code for auto letter creator      తెలుగు                    A simple, functional script to automatically create and format letters using Python. This code dynamically inserts personalized details (like names, dates, addresses, and custom messages) into a predefined template. It generates a polished, ready-to-print text file.Python Auto-Letter Creator CodeCopy and paste this code into any Python environment (e.g., Google Colab).pythonimport os
+
+def create_letter():
+    # 1. Collect Letter Details from User
+    print("--- Auto Letter Creator ---")
+    recipient = input("Recipient Name: ")
+    company = input("Company/Address (optional): ")
+    sender = input("Your Name: ")
+    reason = input("Reason for the letter (e.g., job application, recommendation): ")
+    body_text = input("Enter the main message/content of your letter: ")
+    
+    # 2. Letter Template with Placeholders
+    template = f"""{sender}
+[Your Address]
+[Your City, State, ZIP]
+
+Date: June 29, 2026
+
+{recipient}
+{company}
+
+Dear {recipient},
+
+I am writing this letter to you today regarding {reason}.
+
+{body_text}
+
+Sincerely,
+
+{sender}
+"""
+
+    # 3. Create and Save the File
+    filename = f"Letter_to_{recipient.replace(' ', '_')}.txt"
+    with open(filename, "w") as file:
+        file.write(template)
+        
+    print(f"\nSuccess! Your letter has been automatically created and saved as '{filename}' in your directory.")
+
+# Run the creator
+if __name__ == "__main__":
+    create_letter()
+కోడ్‌ను జాగ్రత్తగా ఉపయోగించండి.How It Works:User Prompts: The script asks you to type in the recipient's details, your name, the purpose of the letter, and the core message.Template Integration: The inputs are automatically mapped into a professional business letter structure using string formatting.Automatic Export: The code writes this formatted text into a localized .txt file, which you can open in programs like Microsoft Word or Google Docs.Would you like to expand this code to:Automatically export a PDF instead of a text file?Pull data automatically from an Excel file to generate hundreds of letters at once?Add an AI integration (like OpenAI or Gemini) to write the letter body for you?Let me know what you want to add!    AI can make mistakes, so double-check responses            
